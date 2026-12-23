@@ -33,7 +33,14 @@ for name, page, pattern in SOURCES:
     except Exception as e:
         status[name] = f"failed: {type(e).__name__}"
 
-jobs = sorted(old.values(), key=lambda j: j["first_seen"], reverse=True)
+cutoff = (datetime.datetime.now() - datetime.timedelta(days=90)).year
+
+def recent(job):
+    years = [int(y) for y in re.findall(r"20\d\d", job["title"])]
+    return not years or max(years) >= cutoff
+
+jobs = sorted(filter(recent, old.values()), key=lambda j: j["first_seen"], reverse=True)
+
 with open("jobs.json", "w", encoding="utf-8") as f:
     json.dump({"updated": now, "status": status, "jobs": jobs}, f, ensure_ascii=False, indent=1)
 print(status)

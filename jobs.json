@@ -1,0 +1,23 @@
+{
+ "updated": "2026-12-23T11:13:58.694794+00:00",
+ "status": {
+  "IB (MHA)": "0 links found",
+  "KPSC": "failed: ConnectionError",
+  "KEA": "failed: ConnectTimeout",
+  "Karnataka Police": "2 links found"
+ },
+ "jobs": [
+  {
+   "source": "Karnataka Police",
+   "title": "CLICK HERE TO GO TO RECRUITMENT - 2021",
+   "url": "https://arc21.ksp-recruitment.in/",
+   "first_seen": "2026-12-23T11:13:58.694794+00:00"
+  },
+  {
+   "source": "Karnataka Police",
+   "title": "CLICK HERE TO GO TO RECRUITMENT - 2022",
+   "url": "https://arc22.ksp-recruitment.in/",
+   "first_seen": "2026-12-23T11:13:58.694794+00:00"
+  }
+ ]
+}

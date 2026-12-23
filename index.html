@@ -20,7 +20,7 @@ fetch("jobs.json", {cache: "no-store"}).then(r => r.json()).then(data => {
   try { last = localStorage.getItem("lastVisit") || ""; localStorage.setItem("lastVisit", data.updated); } catch (e) {}
   const fresh = data.jobs.filter(j => j.first_seen > last).length;
   summary.textContent = `${fresh} new since your last visit. Last checked ${new Date(data.updated).toLocaleString()}.`;
-  status.textContent = Object.entries(data.status).map(([k, v]) => `${k}: ${v}`).join(" | ");
+  document.getElementById("status").textContent = Object.entries(data.status).map(([k, v]) => `${k}: ${v}`).join(" | ");
   function show() {
     list.replaceChildren(...data.jobs
       .filter(j => (j.title + j.source).toLowerCase().includes(q.value.toLowerCase()))

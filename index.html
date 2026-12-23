@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Govt Job Alerts</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:700px;margin:auto;padding:16px}
+li{margin:12px 0}
+.new{background:#c62828;color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
+small{opacity:.7}
+</style>
+<h1>Karnataka Govt and IB openings</h1>
+<p id="summary">Loading…</p>
+<input id="q" placeholder="Search, e.g. engineer">
+<ul id="list"></ul>
+<p><small id="status"></small></p>
+<script>
+fetch("jobs.json", {cache: "no-store"}).then(r => r.json()).then(data => {
+  let last = "";
+  try { last = localStorage.getItem("lastVisit") || ""; localStorage.setItem("lastVisit", data.updated); } catch (e) {}
+  const fresh = data.jobs.filter(j => j.first_seen > last).length;
+  summary.textContent = `${fresh} new since your last visit. Last checked ${new Date(data.updated).toLocaleString()}.`;
+  status.textContent = Object.entries(data.status).map(([k, v]) => `${k}: ${v}`).join(" | ");
+  function show() {
+    list.replaceChildren(...data.jobs
+      .filter(j => (j.title + j.source).toLowerCase().includes(q.value.toLowerCase()))
+      .map(j => {
+        const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("small");
+        a.href = j.url; a.textContent = j.title; a.target = "_blank"; a.rel = "noopener";
+        s.textContent = ` ${j.source}, first seen ${j.first_seen.slice(0, 10)} `;
+        li.append(a, document.createElement("br"), s);
+        if (j.first_seen > last) { const b = document.createElement("span"); b.className = "new"; b.textContent = "New"; li.append(b); }
+        return li;
+      }));
+  }
+  q.oninput = show; show();
+}).catch(() => summary.textContent = "No data yet. Run the workflow once.");
+</script>

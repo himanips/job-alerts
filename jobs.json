@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-24T07:45:05.736886+00:00",
+ "updated": "2026-12-25T07:56:45.727850+00:00",
  "status": {
   "IB (MHA)": "0 links found",
-  "KPSC": "failed: ConnectionError",
+  "KPSC": "failed: SSLError",
   "KEA": "failed: ConnectTimeout",
   "Karnataka Police": "2 links found"
  },
